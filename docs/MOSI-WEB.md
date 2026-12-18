@@ -22,7 +22,7 @@ Para conversaciones activas, el contenido se envía al proveedor elegido; se inf
 
 ## Material pendiente
 
-No se encontraron capturas de interfaz v4.0 en el repositorio público mosi-demo. La sección Acerca de MOSI reserva su presentación, sin imágenes ni capacidades inventadas. Monti usa una gráfica conceptual identificada, no una captura real. Google apunta al perfil recuperado del historial (su disponibilidad actual no fue verificable con el lector web). Microsoft se describe como formación en cinco módulos según el informe guardado; falta enlace personal de acreditación.
+No se encontraron capturas de interfaz v4.0 en el repositorio público mosi-demo. La sección Acerca de MOSI reserva su presentación, sin imágenes ni capacidades inventadas. Monti usa una gráfica conceptual identificada, no una captura real. Google apunta al perfil público de Pau. Learn HTML y Learn PWA, del 7/12/2026, fueron comprobadas en la vista pública del perfil mediante el navegador conectado el 17/12/2026. Microsoft se describe como formación en cinco módulos según el informe guardado; falta enlace personal de acreditación.
 
 ## Revisión
 
@@ -31,3 +31,7 @@ No se encontraron capturas de interfaz v4.0 en el repositorio público mosi-demo
 Fuentes consultadas el 17/12/2026:
 - https://api-docs.deepseek.com/
 - https://api-docs.deepseek.com/quick_start/pricing/
+
+## Resultado de la preview
+
+Build de producción y 10 pruebas del servidor aprobados. Revisión en la preview de Vercel: carga medida de 5043 ms; navegación entre herramientas y chat; selección de tarea; limpiar conversación; regreso a proyectos; Monti y formación presentes; sin errores de consola. Anchos de 390 y 360 px sin desbordes horizontales. El chat conservó su estado honesto de conexión pendiente. No se ejecutaron llamadas a un proveedor real. El frontend envía como máximo los cinco mensajes recientes, recortados a 2000 caracteres cada uno, para conservar el límite total de entrada.

@@ -49,7 +49,7 @@ export default function MosiPage() {
     return () => { controller.abort(); requestRef.current?.abort(); };
   }, []);
   useEffect(() => { if (logRef.current) logRef.current.scrollTop = logRef.current.scrollHeight; }, [messages, busy, error]);
-  const choosePrompt = value => { setTab('Chat'); setInput(value); inputRef.current?.focus(); };
+  const choosePrompt = value => { setTab('Chat'); setInput(value); requestAnimationFrame(() => inputRef.current?.focus()); };
   const reset = () => { requestRef.current?.abort(); requestRef.current = null; setBusy(false); setMessages([initial]); setInput(''); setError(''); inputRef.current?.focus(); };
   async function send(event) {
     event.preventDefault();
