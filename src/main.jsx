@@ -12,3 +12,5 @@ import "./y2k.css";
 
 
 import './phosphor.css';
+
+import './graphics-polish.css';
