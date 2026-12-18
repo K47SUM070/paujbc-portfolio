@@ -3,7 +3,9 @@ import { site } from './data/site';
 import SectionHeading from './components/SectionHeading';
 import ExternalLink from './components/ExternalLink';
 import MusicPlayer from './components/MusicPlayer';
-import Snake from './components/Snake';
+import GamesSection from './components/GamesSection';
+import BrandSignature from './components/BrandSignature';
+import MatrixAmbient from './components/MatrixAmbient';
 import MosiPage from './components/MosiPage';
 import RedGenesisPage from './components/RedGenesisPage';
 
@@ -31,13 +33,13 @@ function Hero() {
     <section className="hero shell" id="inicio" aria-labelledby="hero-title">
       <div className="city-silhouette" aria-hidden="true"/><div className="hero-copy">
         <p className="eyebrow"><span className="status-dot" /> DESARROLLO · MÚSICA · CIBERSEGURIDAD · CONTENIDO</p>
-        <h1 id="hero-title">Pau<em>JBC</em><span>Música, creatividad y tecnología.</span></h1>
+        <p className="hero-edition">PAUJBC / K47SUM070 EDITION</p><h1 id="hero-title">CREAR.<br/><em>RESOLVER.</em><br/>COMPARTIR.</h1><p className="hero-subtitle">Música, creatividad y tecnología.</p>
         <p className="hero-alias">Soy <strong>Juan Bautista Coria.</strong></p>
         <p className="hero-intro">{site.intro}</p>
         <p className="hero-summary">{site.summary}</p>
         <div className="hero-actions"><a className="button button-primary" href="#musica">▷ Escuchá mi música</a><a className="button button-text" href="#proyectos">Ver proyectos ↗</a><a className="button button-text" href="#trabajemos">Trabajemos juntos ↗</a></div>
       </div>
-      <div className="hero-art"><div className="portrait-frame"><img src="/artist-profile.jpg" alt="PauJBC, retrato del artista" width="176" height="176" fetchPriority="high"/><span>PAU / ARCHIVO PERSONAL</span></div></div>
+      <div className="hero-art"><div className="portrait-frame"><img src="/artist-profile.jpg" alt="PauJBC, retrato del artista" width="176" height="176" fetchPriority="high"/><span>PAU / ARCHIVO PERSONAL</span></div><div className="hero-project-index">{site.projects.map((project, i) => <a key={project.name} href="#proyectos"><span>0{i+1}</span><strong>{project.name}</strong><span>↗</span></a>)}</div></div>
       <div className="hero-foot"><span>PERFIL MULTIDISCIPLINARIO</span><span>SCROLL PARA EXPLORAR ↓</span></div>
     </section>
   );
@@ -65,7 +67,7 @@ function Lab() {
 }
 
 function Music() {
- return <section className="section" id="musica" aria-labelledby="music-title"><div className="shell entertainment"><MusicPlayer/><Snake/></div></section>;
+ return <section className="section" id="musica" aria-labelledby="music-title"><div className="shell entertainment"><MusicPlayer/></div></section>;
 }
 
 function SocialContact() {
@@ -132,6 +134,6 @@ export default function App() {
   }, [mosiOpen, redOpen]);
   if (redOpen) return <><a className="skip-link" href="#contenido" onClick={event => { event.preventDefault(); document.getElementById('contenido')?.focus(); }}>Ir al contenido</a><div className="red-route"><Header key="red"/></div><main id="contenido" tabIndex="-1"><RedGenesisPage/></main></>;
   if (mosiOpen) return <><a className="skip-link" href="#contenido" onClick={event => { event.preventDefault(); document.getElementById('contenido')?.focus(); }}>Ir al contenido</a><div className="mosi-route"><Header key="mosi"/></div><main id="contenido" tabIndex="-1"><MosiPage/></main></>;
-  return <><Welcome/><a className="skip-link" href="#contenido">Ir al contenido</a><Header key="portfolio"/><main id="contenido"><Hero/><Music/><Projects/><MosiTeaser/><Credentials/><SocialBar/><About/><Lab/><SocialContact/></main><footer className="footer"><div className="shell footer-inner"><span>© {new Date().getFullYear()} {site.name} / {site.alias}</span><span className="mosi-footer-credit">Desarrollado por k47sum070</span><a href="#inicio">Volver arriba ↑</a></div></footer></>;
+  return <div className="phosphor-site"><MatrixAmbient/><Welcome/><a className="skip-link" href="#contenido">Ir al contenido</a><Header key="portfolio"/><main id="contenido"><Hero/><div className="shell manifesto-strip"><strong>Cooperación antes que competición.</strong><span lang="en">Cooperation over competition.</span></div><Music/><GamesSection/><Projects/><MosiTeaser/><Credentials/><SocialBar/><About/><Lab/><SocialContact/></main><footer className="footer"><div className="shell footer-inner"><span>© {new Date().getFullYear()} {site.name} / {site.alias}</span><BrandSignature/><a href="#inicio">Volver arriba ↑</a></div></footer></div>;
 }
 

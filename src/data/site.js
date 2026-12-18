@@ -8,6 +8,7 @@ export const site = {
   navigation: [
     { label: 'Inicio', href: '#inicio' },
     { label: 'Música', href: '#musica' },
+    { label: 'Arcade', href: '#juegos' },
     { label: 'MOSI', href: '#mosi' },
     { label: 'Red Genesis', href: '#mosi-red-genesys' },
     { label: 'Formación', href: '#formacion' },

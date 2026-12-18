@@ -9,3 +9,6 @@ createRoot(document.getElementById('root')).render(<React.StrictMode><App /></Re
 import './digital.css';
 
 import "./y2k.css";
+
+
+import './phosphor.css';
