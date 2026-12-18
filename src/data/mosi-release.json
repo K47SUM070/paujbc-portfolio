@@ -1,0 +1,27 @@
+{
+  "version": "4.0.1",
+  "name": "Red Genesis",
+  "tag": "v4.0.1-red-genesis",
+  "releaseUrl": "https://github.com/K47SUM070/mosi-demo/releases/tag/v4.0.1-red-genesis",
+  "repositoryUrl": "https://github.com/K47SUM070/mosi-demo",
+  "prerelease": true,
+  "downloads": [
+    {
+      "platform": "Linux",
+      "architecture": "x64",
+      "fileName": "MOSI-4.0.1-red-genesis-Linux-x64.tar.gz",
+      "url": "https://github.com/K47SUM070/mosi-demo/releases/download/v4.0.1-red-genesis/MOSI-4.0.1-red-genesis-Linux-x64.tar.gz",
+      "sizeBytes": 84184875,
+      "sha256": "ee52a249f95bc2138292663be98bd0deb69cc7270ec950974a5a8d31709dbc22"
+    },
+    {
+      "platform": "Windows",
+      "architecture": "x64",
+      "fileName": "MOSI-4.0.1-red-genesis-Windows-x64.zip",
+      "url": "https://github.com/K47SUM070/mosi-demo/releases/download/v4.0.1-red-genesis/MOSI-4.0.1-red-genesis-Windows-x64.zip",
+      "sizeBytes": 45440404,
+      "sha256": "ef2a861f4fdf521b7ff3fcd386841acaff47602700125da371aa8a1607fa54a5"
+    }
+  ],
+  "checksumsUrl": "https://github.com/K47SUM070/mosi-demo/releases/download/v4.0.1-red-genesis/SHA256SUMS.txt"
+}

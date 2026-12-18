@@ -5,6 +5,7 @@ import ExternalLink from './components/ExternalLink';
 import MusicPlayer from './components/MusicPlayer';
 import Snake from './components/Snake';
 import MosiPage from './components/MosiPage';
+import RedGenesisPage from './components/RedGenesisPage';
 
 function Header() {
   const [open, setOpen] = useState(false);
@@ -92,16 +93,18 @@ function Credentials() {
 }
 
 export default function App() {
-  const [mosiOpen, setMosiOpen] = useState(() => window.location.hash === '#mosi');
+  const [route, setRoute] = useState(() => window.location.hash);
+  const mosiOpen = route === '#mosi';
+  const redOpen = route === '#mosi-red-genesys';
   useEffect(() => {
-    const onHash = () => { setMosiOpen(window.location.hash === '#mosi'); };
+    const onHash = () => { setRoute(window.location.hash); };
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
   useEffect(() => {
-    if (mosiOpen) window.scrollTo(0, 0);
+    if (mosiOpen || redOpen) window.scrollTo(0, 0);
     else requestAnimationFrame(() => document.getElementById(window.location.hash.slice(1))?.scrollIntoView());
-  }, [mosiOpen]);
+  }, [mosiOpen, redOpen]);
   useEffect(() => {
     const media = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
     const cleanups = [...document.querySelectorAll('.connect-bar, .section-social, .section-contact')].map(el => {
@@ -121,12 +124,13 @@ export default function App() {
       return () => { reset(); el.removeEventListener('pointermove', move); el.removeEventListener('pointerleave', reset); media.removeEventListener('change', reset); };
     });
     return () => cleanups.forEach(cleanup => cleanup());
-  }, [mosiOpen]);
+  }, [mosiOpen, redOpen]);
   useEffect(() => {
     const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('revealed'); observer.unobserve(entry.target); } }), { threshold: .05 });
     document.querySelectorAll('.project-card, .service, .area, .lab-panel').forEach(el => { el.classList.add('reveal'); observer.observe(el); });
     return () => observer.disconnect();
-  }, [mosiOpen]);
+  }, [mosiOpen, redOpen]);
+  if (redOpen) return <><a className="skip-link" href="#contenido" onClick={event => { event.preventDefault(); document.getElementById('contenido')?.focus(); }}>Ir al contenido</a><div className="red-route"><Header key="red"/></div><main id="contenido" tabIndex="-1"><RedGenesisPage/></main></>;
   if (mosiOpen) return <><a className="skip-link" href="#contenido" onClick={event => { event.preventDefault(); document.getElementById('contenido')?.focus(); }}>Ir al contenido</a><div className="mosi-route"><Header key="mosi"/></div><main id="contenido" tabIndex="-1"><MosiPage/></main></>;
   return <><Welcome/><a className="skip-link" href="#contenido">Ir al contenido</a><Header key="portfolio"/><main id="contenido"><Hero/><Music/><Projects/><MosiTeaser/><Credentials/><SocialBar/><About/><Lab/><SocialContact/></main><footer className="footer"><div className="shell footer-inner"><span>© {new Date().getFullYear()} {site.name} / {site.alias}</span><span className="mosi-footer-credit">Desarrollado por k47sum070</span><a href="#inicio">Volver arriba ↑</a></div></footer></>;
 }

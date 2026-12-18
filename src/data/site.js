@@ -9,11 +9,12 @@ export const site = {
     { label: 'Inicio', href: '#inicio' },
     { label: 'Música', href: '#musica' },
     { label: 'MOSI', href: '#mosi' },
+    { label: 'Red Genesis', href: '#mosi-red-genesys' },
     { label: 'Formación', href: '#formacion' },
     { label: 'Proyectos', href: '#proyectos' },
     { label: 'Sobre mí', href: '#sobre-mi' },
     { label: 'Prácticas SOC', href: '#soc' },
-    { label: 'Trabajemos juntos', href: '#trabajemos' },
+    { label: 'Trabajemos', href: '#trabajemos' },
     { label: 'Contacto', href: '#contacto' },
   ],
   areas: [
