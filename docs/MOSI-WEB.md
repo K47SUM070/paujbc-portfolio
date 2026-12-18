@@ -71,3 +71,5 @@ Red Genesis conserva su identidad roja y tiene bienvenida independiente de cinco
 Arcade: Snake se trasladó a la sección Juegos, manteniendo controles y récord de sesión. Hit & Run usa exactamente https://shar-wasm.cjoseph.workers.dev/?skipmovie como enlace externo, identificado como proyecto de terceros. No se rehostea ni se incorpora su contenido. Las tarjetas de juego propio y Max Payne 1 (Matrix/Hitman mods) son Próximamente / Coming soon sin enlaces de descarga ni fecha prometida. No se accedió al disco del usuario.
 
 La integración del proveedor IA sigue pendiente. Este cambio no compra ni configura dominio nuevo.
+
+Preview Verde Fósforo validada: Snake inicia y pausa, Hit & Run mantiene el URL exacto, tarjetas futuras visibles, créditos bilingües presentes, bienvenida roja aproximadamente cinco segundos y omitir/repetir funcionan. Inicio y Red Genesis sin desbordes a 390/360 px; sin errores de consola. Ajuste final de menú fijo y bienvenida para pantallas de poca altura.
