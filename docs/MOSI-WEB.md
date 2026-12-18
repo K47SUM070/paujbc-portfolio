@@ -59,3 +59,17 @@ Fuentes:
 - https://fontsource.org/fonts/space-grotesk
 
 Pruebas: 15 aprobadas, incluyendo ausencia de ubicación, coordenadas cero y fuera de rango, redondeo, encabezados sin caché y proyección frontal/trasera. Build de producción aprobado. Preview visual pendiente antes de publicar.
+
+## Portafolio Verde Fósforo / Red Genesis rojo
+
+Dirección visual elegida por Pau: concepto 01. Inicio y MOSI comparten verde fósforo, oliva y negro con paneles translúcidos y lluvia k47sum070, M0S1 y números. Chakra Petch se aloja localmente para los títulos (licencia en public/fonts). Proyectos, música, formación, contactos y laboratorio existentes se conservan.
+
+BrandSignature presenta en las tres áreas la firma «Desarrollado por k47sum070 / Developed by k47sum070» y el lema «Cooperación antes que competición / Cooperation over competition». Inicio también muestra el lema debajo del hero.
+
+Red Genesis conserva su identidad roja y tiene bienvenida independiente de cinco segundos, omitir/repetir y una clave de sesión separada de MOSI. Las descargas oficiales y la galería se conservan.
+
+Arcade: Snake se trasladó a la sección Juegos, manteniendo controles y récord de sesión. Hit & Run usa exactamente https://shar-wasm.cjoseph.workers.dev/?skipmovie como enlace externo, identificado como proyecto de terceros. No se rehostea ni se incorpora su contenido. Las tarjetas de juego propio y Max Payne 1 (Matrix/Hitman mods) son Próximamente / Coming soon sin enlaces de descarga ni fecha prometida. No se accedió al disco del usuario.
+
+La integración del proveedor IA sigue pendiente. Este cambio no compra ni configura dominio nuevo.
+
+Preview Verde Fósforo validada: Snake inicia y pausa, Hit & Run mantiene el URL exacto, tarjetas futuras visibles, créditos bilingües presentes, bienvenida roja aproximadamente cinco segundos y omitir/repetir funcionan. Inicio y Red Genesis sin desbordes a 390/360 px; sin errores de consola. Ajuste final de menú fijo y bienvenida para pantallas de poca altura.
