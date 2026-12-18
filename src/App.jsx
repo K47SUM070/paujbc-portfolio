@@ -7,6 +7,7 @@ import GamesSection from './components/GamesSection';
 import BrandSignature from './components/BrandSignature';
 import MatrixAmbient from './components/MatrixAmbient';
 import HomeCharacter from './components/HomeCharacter';
+import ProjectMark from './components/ProjectMark';
 import MosiPage from './components/MosiPage';
 import RedGenesisPage from './components/RedGenesisPage';
 
@@ -32,7 +33,7 @@ function Header() {
 function Hero() {
   return (
     <section className="hero shell" id="inicio" aria-labelledby="hero-title">
-      <div className="city-silhouette" aria-hidden="true"/><div className="hero-copy">
+      <div className="hero-copy">
         <p className="eyebrow"><span className="status-dot" /> DESARROLLO · MÚSICA · CIBERSEGURIDAD · CONTENIDO</p>
         <p className="hero-edition">PAUJBC / K47SUM070 EDITION</p><h1 id="hero-title">CREAR.<br/><em>RESOLVER.</em><br/>COMPARTIR.</h1><p className="hero-subtitle">Música, creatividad y tecnología.</p>
         <p className="hero-alias">Soy <strong>Juan Bautista Coria.</strong></p>
@@ -40,7 +41,7 @@ function Hero() {
         <p className="hero-summary">{site.summary}</p>
         <div className="hero-actions"><a className="button button-primary" href="#musica">▷ Escuchá mi música</a><a className="button button-text" href="#proyectos">Ver proyectos ↗</a><a className="button button-text" href="#trabajemos">Trabajemos juntos ↗</a></div>
       </div>
-      <div className="hero-art"><HomeCharacter/><div className="hero-project-index">{site.projects.map((project, i) => <a key={project.name} href="#proyectos"><span>0{i+1}</span><strong>{project.name}</strong><span>↗</span></a>)}</div></div>
+      <div className="hero-art"><HomeCharacter/><div className="hero-project-index">{site.projects.map((project, i) => <a key={project.name} href="#proyectos"><ProjectMark index={i}/><span className="hero-project-copy"><small>0{i+1} / PROYECTO WEB</small><strong>{project.name}</strong></span><span className="hero-project-arrow">↗</span></a>)}</div></div>
       <div className="hero-foot"><span>PERFIL MULTIDISCIPLINARIO</span><span>SCROLL PARA EXPLORAR ↓</span></div>
     </section>
   );
@@ -110,7 +111,7 @@ export default function App() {
   }, [mosiOpen, redOpen]);
   useEffect(() => {
     const media = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-    const cleanups = [...document.querySelectorAll('.connect-bar, .section-social, .section-contact')].map(el => {
+    const cleanups = [...document.querySelectorAll('.hero, .home-character, .project-card, .connect-bar, .section-social, .section-contact')].map(el => {
       let frame;
       const move = event => {
         if (!media.matches) return;
