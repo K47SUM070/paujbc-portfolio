@@ -1,0 +1,33 @@
+# MOSI Web
+
+Ruta: `/#mosi`. Terminal web independiente del MOSI personal. Carga de cinco segundos al entrar por primera vez durante la sesión de navegador, con opción de omitir y repetir. No repite la carga al cambiar de panel ni al conversar. La introducción respeta movimiento reducido.
+
+## Estado del motor
+
+El usuario eligió dejar la conexión preparada y decidir proveedor después. No hay respuestas predefinidas que simulen IA. GET /api/chat informa disponibilidad; con la configuración incompleta el envío queda deshabilitado. El frontend no contiene claves ni accede al entorno MOSI personal.
+
+## Activación posterior en Vercel
+
+Configurar variables de servidor desde `.env.example`, primero en Preview. No usar prefijo VITE_ ni enviar claves al repositorio. El proveedor debe ofrecer una API compatible con Chat Completions. Revisar su modelo, ruta y costos antes de configurar. La API oficial de DeepSeek cobra por tokens; no se activó ninguna cuenta, suscripción o consumo.
+
+- MOSI_CHAT_ENABLED=true
+- MOSI_API_BASE_URL: URL HTTPS base del proveedor (incluyendo /v1 cuando corresponda).
+- MOSI_API_KEY, MOSI_MODEL, MOSI_PROVIDER_LABEL.
+- UPSTASH_REDIS_REST_URL y UPSTASH_REDIS_REST_TOKEN: Redis REST compatible con EVAL, contador compartido obligatorio. Crear/configurar el recurso solo al decidir la activación.
+- MOSI_DAILY_REQUEST_LIMIT: límite global de llamadas por día UTC; por defecto 50, máximo 500. No es un presupuesto monetario: configurar también un límite de gasto en el proveedor. El cupo se consume al intentar la llamada y no se devuelve cuando falla.
+
+El servidor limita tamaño e historial, salida a 700 tokens y espera a 25 segundos. El contador atómico impide superar el cupo entre instancias; falla cerrado si el limitador no está disponible. Origen del navegador limitado al host actual. Esto no sustituye autenticación ni protección contra abuso: antes de abrir el servicio con saldo, configurar protección por IP/bot en el despliegue y presupuesto en el proveedor. Una persona podría agotar el cupo compartido.
+
+Para conversaciones activas, el contenido se envía al proveedor elegido; se informa junto al formulario. El código no persiste el chat en servidor ni almacenamiento del navegador. Los mensajes solo viven en memoria de la pestaña.
+
+## Material pendiente
+
+No se encontraron capturas de interfaz v4.0 en el repositorio público mosi-demo. La sección Acerca de MOSI reserva su presentación, sin imágenes ni capacidades inventadas. Monti usa una gráfica conceptual identificada, no una captura real. Google apunta al perfil recuperado del historial (su disponibilidad actual no fue verificable con el lector web). Microsoft se describe como formación en cinco módulos según el informe guardado; falta enlace personal de acreditación.
+
+## Revisión
+
+`npm run build` y `npm test`. Revisar visualmente desktop y móvil, entrada de cinco segundos, omitir, repetir, hash directo, regreso al portafolio, navegación con teclado y estado del proveedor. `vite dev` no ejecuta funciones de Vercel: en local el frontend muestra IA pendiente; el handler se comprueba con pruebas unitarias. Para integración desplegada usar Preview de Vercel.
+
+Fuentes consultadas el 17/12/2026:
+- https://api-docs.deepseek.com/
+- https://api-docs.deepseek.com/quick_start/pricing/

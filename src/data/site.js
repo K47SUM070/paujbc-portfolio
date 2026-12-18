@@ -8,7 +8,8 @@ export const site = {
   navigation: [
     { label: 'Inicio', href: '#inicio' },
     { label: 'Música', href: '#musica' },
-    { label: 'Arcade', href: '#arcade' },
+    { label: 'MOSI', href: '#mosi' },
+    { label: 'Formación', href: '#formacion' },
     { label: 'Proyectos', href: '#proyectos' },
     { label: 'Sobre mí', href: '#sobre-mi' },
     { label: 'Prácticas SOC', href: '#soc' },
@@ -22,6 +23,14 @@ export const site = {
     { number: '04', name: 'Creación audiovisual', detail: 'Producción y exploración creativa.' },
   ],
   projects: [
+    {
+      name: 'Monti’s Barbershop',
+      category: 'Diseño y desarrollo web',
+      description: 'Una experiencia web para barbería con React y Vite, presentación del equipo y recorrido de reserva de turnos en demostración. Publicada en Vercel.',
+      image: '/monti-project.svg',
+      imageAlt: 'Presentación gráfica conceptual de Monti’s Barbershop; agenda en demostración',
+      links: [{ label: 'Ver demo', href: 'https://barberia-monti.vercel.app/' }],
+    },
     {
       name: 'Valeria del Faro · Suite Spa',
       category: 'Proyecto colaborativo',
@@ -75,3 +84,4 @@ export const site = {
     links: [],
   },
 };
+

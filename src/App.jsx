@@ -4,10 +4,11 @@ import SectionHeading from './components/SectionHeading';
 import ExternalLink from './components/ExternalLink';
 import MusicPlayer from './components/MusicPlayer';
 import Snake from './components/Snake';
+import MosiPage from './components/MosiPage';
 
 function Header() {
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState('#inicio');
+  const [active, setActive] = useState(window.location.hash || '#inicio');
   useEffect(() => {
     const observer = new IntersectionObserver(entries => { entries.forEach(entry => { if (entry.isIntersecting) setActive('#' + entry.target.id); }); }, { rootMargin: '-10% 0px -65% 0px' });
     document.querySelectorAll('section[id]').forEach(el => observer.observe(el));
@@ -46,7 +47,7 @@ function About() {
 }
 
 function Projects() {
-  return <section className="section" id="proyectos" aria-labelledby="projects-title"><div className="shell projects-services"><div className="projects-pane"><SectionHeading index="03" eyebrow="PROYECTOS" title={<span id="projects-title">Proyectos destacados.</span>}>Desarrollo, colaboración y un laboratorio de aprendizaje.</SectionHeading><div className="project-grid">{site.projects.map((project, index) => <article className="project-card" key={project.name}><div className="project-card__top"><span>{project.category}</span><span>0{index + 1}</span></div><div className="project-card__visual"><img src={project.image} alt={project.imageAlt} loading="lazy" decoding="async" width="1000" height="562" /></div><div className="project-card__content"><h3>{project.name}</h3><p>{project.description}</p><div className="project-links">{project.links.map(link => <ExternalLink href={link.href} key={link.href}>{link.label}</ExternalLink>)}</div></div></article>)}<article className="project-card"><div className="project-card__top"><span>Aprendizaje en ciberseguridad</span><span>03</span></div><div className="soc-visual" aria-hidden="true"><span>&gt;_ SOC-L1</span><small>SSH / EVIDENCIAS / DOCUMENTACIÓN</small></div><div className="project-card__content"><h3>SOC-L1</h3><p>Laboratorio educativo con datos simulados. Análisis guiado de SSH y documentación de hallazgos.</p><div className="project-links"><ExternalLink href={site.lab.link.href}>Ver repositorio</ExternalLink><a href="#soc">Explorar prácticas ↓</a></div></div></article></div></div><Services/></div></section>;
+  return <section className="section" id="proyectos" aria-labelledby="projects-title"><div className="shell projects-services"><div className="projects-pane"><SectionHeading index="03" eyebrow="PROYECTOS" title={<span id="projects-title">Proyectos destacados.</span>}>Desarrollo, colaboración y un laboratorio de aprendizaje.</SectionHeading><div className="project-grid">{site.projects.map((project, index) => <article className="project-card" key={project.name}><div className="project-card__top"><span>{project.category}</span><span>0{index + 1}</span></div><div className="project-card__visual"><img src={project.image} alt={project.imageAlt} loading="lazy" decoding="async" width="1000" height="562" /></div><div className="project-card__content"><h3>{project.name}</h3><p>{project.description}</p><div className="project-links">{project.links.map(link => <ExternalLink href={link.href} key={link.href}>{link.label}</ExternalLink>)}</div></div></article>)}<article className="project-card"><div className="project-card__top"><span>Aprendizaje en ciberseguridad</span><span>LAB</span></div><div className="soc-visual" aria-hidden="true"><span>&gt;_ SOC-L1</span><small>SSH / EVIDENCIAS / DOCUMENTACIÓN</small></div><div className="project-card__content"><h3>SOC-L1</h3><p>Laboratorio educativo con datos simulados. Análisis guiado de SSH y documentación de hallazgos.</p><div className="project-links"><ExternalLink href={site.lab.link.href}>Ver repositorio</ExternalLink><a href="#soc">Explorar prácticas ↓</a></div></div></article></div></div><Services/></div></section>;
 }
 
 function Services() {
@@ -82,7 +83,25 @@ function Welcome() {
   return visible ? <div className="welcome" aria-label="Bienvenida a PauJBC"><button className="welcome-skip retro-button" onClick={() => setVisible(false)}>Omitir bienvenida</button><svg aria-hidden="true" viewBox="0 0 200 200"><path d="M100 100c0-9 14-9 14 1 0 20-32 20-32-1 0-35 52-35 52 1 0 50-74 50-74-1 0-66 98-66 98 1 0 82-124 82-124-1"/></svg><span>PauJBC</span></div> : null;
 }
 
+function MosiTeaser() {
+  return <section className="section" id="mosi-preview" aria-labelledby="mosi-preview-title"><div className="shell portfolio-mosi-teaser"><div><p className="eyebrow">LABORATORIO / EN DESARROLLO</p><h2 id="mosi-preview-title">Una conversación.<br/>Un próximo paso.</h2><p>MOSI tiene su espacio en la web. Explorá una terminal inspirada en V1.2, prepará tus tareas y conocé el proyecto.</p><a className="button button-primary" href="#mosi">Entrar a MOSI ↗</a></div><a className="portfolio-terminal-preview" href="#mosi" aria-label="Abrir la terminal web MOSI"><small>K47SUM070 / TERMINAL WEB</small><strong>MOSI<span aria-hidden="true">▌</span></strong><p>› Hola. ¿Qué vamos a resolver hoy?</p><span>INICIAR TERMINAL ↗ · EN DESARROLLO</span></a></div></section>;
+}
+
+function Credentials() {
+  return <section className="section" id="formacion" aria-labelledby="credentials-title"><div className="shell"><SectionHeading index="06" eyebrow="FORMACIÓN E INSIGNIAS" title={<span id="credentials-title">Aprender para construir.</span>}>Formación continua en desarrollo web e inteligencia artificial.</SectionHeading><div className="portfolio-credentials"><article className="portfolio-credential"><span>GOOGLE DEVELOPER PROGRAM</span><h3>Learn PWA</h3><p>Aprendizaje sobre aplicaciones web progresivas e insignia del programa de Google Developers.</p><ExternalLink href="https://me.developers.google.com/u/108428123504590473299">Ver perfil de Google ↗</ExternalLink></article><article className="portfolio-credential"><span>GOOGLE DEVELOPER PROGRAM</span><h3>Learn HTML</h3><p>Formación en fundamentos de HTML para construir experiencias web.</p><ExternalLink href="https://me.developers.google.com/u/108428123504590473299">Ver perfil de Google ↗</ExternalLink></article><article className="portfolio-credential"><span>MICROSOFT LEARN / FORMACIÓN</span><h3>IA y GitHub Copilot</h3><p>Recorrido de cinco módulos: conceptos de IA, IA responsable, GitHub Copilot, agentes generativos y procesamiento de lenguaje natural.</p><small>Módulos de aprendizaje; no equivalen a una certificación profesional por examen.</small></article></div></div></section>;
+}
+
 export default function App() {
+  const [mosiOpen, setMosiOpen] = useState(() => window.location.hash === '#mosi');
+  useEffect(() => {
+    const onHash = () => { setMosiOpen(window.location.hash === '#mosi'); };
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+  useEffect(() => {
+    if (mosiOpen) window.scrollTo(0, 0);
+    else requestAnimationFrame(() => document.getElementById(window.location.hash.slice(1))?.scrollIntoView());
+  }, [mosiOpen]);
   useEffect(() => {
     const media = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
     const cleanups = [...document.querySelectorAll('.connect-bar, .section-social, .section-contact')].map(el => {
@@ -102,11 +121,13 @@ export default function App() {
       return () => { reset(); el.removeEventListener('pointermove', move); el.removeEventListener('pointerleave', reset); media.removeEventListener('change', reset); };
     });
     return () => cleanups.forEach(cleanup => cleanup());
-  }, []);
+  }, [mosiOpen]);
   useEffect(() => {
     const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('revealed'); observer.unobserve(entry.target); } }), { threshold: .05 });
     document.querySelectorAll('.project-card, .service, .area, .lab-panel').forEach(el => { el.classList.add('reveal'); observer.observe(el); });
     return () => observer.disconnect();
-  }, []);
-  return <><Welcome/><a className="skip-link" href="#contenido">Ir al contenido</a><Header/><main id="contenido"><Hero/><Music/><Projects/><SocialBar/><About/><Lab/><SocialContact/></main><footer className="footer"><div className="shell footer-inner"><span>© {new Date().getFullYear()} {site.name} / {site.alias}</span><a href="#inicio">Volver arriba ↑</a></div></footer></>;
+  }, [mosiOpen]);
+  if (mosiOpen) return <><a className="skip-link" href="#contenido">Ir al contenido</a><div className="mosi-route"><Header key="mosi"/></div><main id="contenido"><MosiPage/></main></>;
+  return <><Welcome/><a className="skip-link" href="#contenido">Ir al contenido</a><Header key="portfolio"/><main id="contenido"><Hero/><Music/><Projects/><MosiTeaser/><Credentials/><SocialBar/><About/><Lab/><SocialContact/></main><footer className="footer"><div className="shell footer-inner"><span>© {new Date().getFullYear()} {site.name} / {site.alias}</span><span className="mosi-footer-credit">Desarrollado por k47sum070</span><a href="#inicio">Volver arriba ↑</a></div></footer></>;
 }
+
