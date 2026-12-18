@@ -6,6 +6,7 @@ import MusicPlayer from './components/MusicPlayer';
 import GamesSection from './components/GamesSection';
 import BrandSignature from './components/BrandSignature';
 import MatrixAmbient from './components/MatrixAmbient';
+import HomeCharacter from './components/HomeCharacter';
 import MosiPage from './components/MosiPage';
 import RedGenesisPage from './components/RedGenesisPage';
 
@@ -39,7 +40,7 @@ function Hero() {
         <p className="hero-summary">{site.summary}</p>
         <div className="hero-actions"><a className="button button-primary" href="#musica">▷ Escuchá mi música</a><a className="button button-text" href="#proyectos">Ver proyectos ↗</a><a className="button button-text" href="#trabajemos">Trabajemos juntos ↗</a></div>
       </div>
-      <div className="hero-art"><div className="portrait-frame"><img src="/artist-profile.jpg" alt="PauJBC, retrato del artista" width="176" height="176" fetchPriority="high"/><span>PAU / ARCHIVO PERSONAL</span></div><div className="hero-project-index">{site.projects.map((project, i) => <a key={project.name} href="#proyectos"><span>0{i+1}</span><strong>{project.name}</strong><span>↗</span></a>)}</div></div>
+      <div className="hero-art"><HomeCharacter/><div className="hero-project-index">{site.projects.map((project, i) => <a key={project.name} href="#proyectos"><span>0{i+1}</span><strong>{project.name}</strong><span>↗</span></a>)}</div></div>
       <div className="hero-foot"><span>PERFIL MULTIDISCIPLINARIO</span><span>SCROLL PARA EXPLORAR ↓</span></div>
     </section>
   );
