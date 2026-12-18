@@ -35,3 +35,11 @@ Fuentes consultadas el 17/12/2026:
 ## Resultado de la preview
 
 Build de producción y 10 pruebas del servidor aprobados. Revisión en la preview de Vercel: carga medida de 5043 ms; navegación entre herramientas y chat; selección de tarea; limpiar conversación; regreso a proyectos; Monti y formación presentes; sin errores de consola. Anchos de 390 y 360 px sin desbordes horizontales. El chat conservó su estado honesto de conexión pendiente. No se ejecutaron llamadas a un proveedor real. El frontend envía como máximo los cinco mensajes recientes, recortados a 2000 caracteres cada uno, para conservar el límite total de entrada.
+
+## Red Genesis y carga Matrix
+
+La ruta `/#mosi-red-genesys` presenta MOSI ASSIST 4.0.1 PUBLIC RED GENESIS. Datos y enlaces de descarga obtenidos de la release pública `v4.0.1-red-genesis` de K47SUM070/mosi-demo. Se conservan los nombres oficiales Red Genesis y el estado prerelease. Dos tarjetas enlazan directamente a los assets Linux x64 (TAR.GZ, 84184875 bytes) y Windows x64 (ZIP, 45440404 bytes). También se enlazan las notas, el repositorio y SHA256SUMS.txt. No se ejecutaron los paquetes ni se revalidaron sus binarios en esta intervención.
+
+La galería usa las imágenes aportadas por Pau: hoja Mini Pau P3 y concepto de terminal con título MOSI Assist 3.1. Se etiquetan como referencia visual; no se atribuyen como capturas actuales de v4.0.1. La ficha comunica que offline usa un catálogo simulado y que online no está validado en esa entrega, según sus notas oficiales.
+
+La intro web conserva cinco segundos y sesión de navegador. El nuevo componente MosiBoot usa lluvia de caracteres CSS decorativa, logo MOSI en SVG con llenado progresivo, detalles de circuito y porcentaje. No lee sensores ni simula diagnósticos. Incluye omitir, repetir desde terminal y movimiento reducido.
