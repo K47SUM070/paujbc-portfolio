@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-const columns=Array.from({length:22},(_,i)=>({left:`${(i*29)%99}%`,delay:`${-i*1.8}s`,duration:`${12+i%7}s`,text:[...['k47sum070','M0S1','0471700107'][i%3]].join('\n')}));
+const columns=Array.from({length:32},(_,i)=>({left:`${(i*29)%99}%`,delay:`${-i*1.8}s`,duration:`${12+i%7}s`,text:[...['k47sum070','M0S1','0471700107'][i%3].repeat(12)].join('\n')}));
 export default function MatrixAmbient() {
  const [enabled,setEnabled]=useState(()=>!window.matchMedia('(prefers-reduced-motion: reduce)').matches);
  const [visible,setVisible]=useState(()=>!document.hidden);
