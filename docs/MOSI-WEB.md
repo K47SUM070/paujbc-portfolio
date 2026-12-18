@@ -73,3 +73,11 @@ Arcade: Snake se trasladó a la sección Juegos, manteniendo controles y récord
 La integración del proveedor IA sigue pendiente. Este cambio no compra ni configura dominio nuevo.
 
 Preview Verde Fósforo validada: Snake inicia y pausa, Hit & Run mantiene el URL exacto, tarjetas futuras visibles, créditos bilingües presentes, bienvenida roja aproximadamente cinco segundos y omitir/repetir funcionan. Inicio y Red Genesis sin desbordes a 390/360 px; sin errores de consola. Ajuste final de menú fijo y bienvenida para pantallas de poca altura.
+
+## Bienvenida CRT aprobada
+
+Pau aprobó el boceto BOCETO_CARGA_CRT_K47SUM070.gif. La bienvenida anterior de 2,3 segundos se reemplaza por CrtWelcome: monitor CRT aprobado (WebP 76 KB), logo k47sum070 y elementos de interfaz renderizados como HTML/CSS, no un GIF en bucle.
+
+Duración: 6000 ms, con salida suave en los últimos 300 ms y paso al contenido real. La barra es visual, no un diagnóstico ni una medición de descarga. Aparece una vez por sesión con clave nueva paujbc-crt-welcome-v1. Omitir o Escape cierran y recuerdan la bienvenida; una imagen fallida también libera el contenido. Movimiento reducido omite la intro. Durante el modal, root queda inert y el scroll bloqueado; se restauran al salir. Las bienvenidas de MOSI y Red Genesis conservan sus claves y duraciones independientes.
+
+Build y 15 pruebas existentes aprobados. Preview de interacción y tamaños pendiente antes del despliegue.

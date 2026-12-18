@@ -8,6 +8,7 @@ import BrandSignature from './components/BrandSignature';
 import MatrixAmbient from './components/MatrixAmbient';
 import HomeCharacter from './components/HomeCharacter';
 import ProjectMark from './components/ProjectMark';
+import CrtWelcome from './components/CrtWelcome';
 import MosiPage from './components/MosiPage';
 import RedGenesisPage from './components/RedGenesisPage';
 
@@ -76,18 +77,6 @@ function SocialContact() {
   return <><section className="section section-social" id="trabajemos" aria-labelledby="social-title"><div className="shell"><SectionHeading index="06" eyebrow="TRABAJEMOS JUNTOS" title={<span id="social-title">Hagamos algo útil.</span>}>{site.hiring.intro}</SectionHeading><div className="hiring-actions"><a className="button button-primary" href={`mailto:${site.email}`}>Escribime por una propuesta <span aria-hidden="true">↗</span></a>{site.hiring.links.map(link => <ExternalLink className="hiring-link" href={link.href} key={link.href}>{link.label}</ExternalLink>)}</div><div className="social-heading"><span className="small-label">ENCONTRAME TAMBIÉN EN</span></div><div className="social-row">{site.social.map(link => <ExternalLink className="social-link" href={link.href} key={link.href}>{link.label}</ExternalLink>)}</div></div></section><section className="section section-contact" id="contacto" aria-labelledby="contact-title"><div className="shell contact-layout"><div><p className="eyebrow">07 / CONTACTO</p><h2 id="contact-title">¿Conversamos?</h2><p>Si querés hablar de una idea, un proyecto o una colaboración, escribime por correo.</p></div><a className="contact-email" href={`mailto:${site.email}`}>{site.email}<span aria-hidden="true">↗</span></a></div></section></>;
 }
 
-function Welcome() {
-  const [visible, setVisible] = useState(() => {
-    try { return !sessionStorage.getItem('paujbc-welcome') && !matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { return false; }
-  });
-  useEffect(() => {
-    try { sessionStorage.setItem('paujbc-welcome', '1'); } catch {}
-    const timer = setTimeout(() => setVisible(false), 2300);
-    return () => clearTimeout(timer);
-  }, []);
-  return visible ? <div className="welcome" aria-label="Bienvenida a PauJBC"><button className="welcome-skip retro-button" onClick={() => setVisible(false)}>Omitir bienvenida</button><svg aria-hidden="true" viewBox="0 0 200 200"><path d="M100 100c0-9 14-9 14 1 0 20-32 20-32-1 0-35 52-35 52 1 0 50-74 50-74-1 0-66 98-66 98 1 0 82-124 82-124-1"/></svg><span>PauJBC</span></div> : null;
-}
-
 function MosiTeaser() {
   return <section className="section" id="mosi-preview" aria-labelledby="mosi-preview-title"><div className="shell portfolio-mosi-teaser"><div><p className="eyebrow">LABORATORIO / EN DESARROLLO</p><h2 id="mosi-preview-title">Una conversación.<br/>Un próximo paso.</h2><p>MOSI tiene su espacio en la web. Explorá una terminal inspirada en V1.2, prepará tus tareas y conocé el proyecto.</p><a className="button button-primary" href="#mosi">Entrar a MOSI ↗</a></div><a className="portfolio-terminal-preview" href="#mosi" aria-label="Abrir la terminal web MOSI"><small>K47SUM070 / TERMINAL WEB</small><strong>MOSI<span aria-hidden="true">▌</span></strong><p>› Hola. ¿Qué vamos a resolver hoy?</p><span>INICIAR TERMINAL ↗ · EN DESARROLLO</span></a></div></section>;
 }
@@ -136,6 +125,6 @@ export default function App() {
   }, [mosiOpen, redOpen]);
   if (redOpen) return <><a className="skip-link" href="#contenido" onClick={event => { event.preventDefault(); document.getElementById('contenido')?.focus(); }}>Ir al contenido</a><div className="red-route"><Header key="red"/></div><main id="contenido" tabIndex="-1"><RedGenesisPage/></main></>;
   if (mosiOpen) return <><a className="skip-link" href="#contenido" onClick={event => { event.preventDefault(); document.getElementById('contenido')?.focus(); }}>Ir al contenido</a><div className="mosi-route"><Header key="mosi"/></div><main id="contenido" tabIndex="-1"><MosiPage/></main></>;
-  return <div className="phosphor-site"><MatrixAmbient/><Welcome/><a className="skip-link" href="#contenido">Ir al contenido</a><Header key="portfolio"/><main id="contenido"><Hero/><div className="shell manifesto-strip"><strong>Cooperación antes que competición.</strong><span lang="en">Cooperation over competition.</span></div><Music/><GamesSection/><Projects/><MosiTeaser/><Credentials/><SocialBar/><About/><Lab/><SocialContact/></main><footer className="footer"><div className="shell footer-inner"><span>© {new Date().getFullYear()} {site.name} / {site.alias}</span><BrandSignature/><a href="#inicio">Volver arriba ↑</a></div></footer></div>;
+  return <div className="phosphor-site"><MatrixAmbient/><CrtWelcome/><a className="skip-link" href="#contenido">Ir al contenido</a><Header key="portfolio"/><main id="contenido"><Hero/><div className="shell manifesto-strip"><strong>Cooperación antes que competición.</strong><span lang="en">Cooperation over competition.</span></div><Music/><GamesSection/><Projects/><MosiTeaser/><Credentials/><SocialBar/><About/><Lab/><SocialContact/></main><footer className="footer"><div className="shell footer-inner"><span>© {new Date().getFullYear()} {site.name} / {site.alias}</span><BrandSignature/><a href="#inicio">Volver arriba ↑</a></div></footer></div>;
 }
 
