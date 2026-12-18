@@ -43,3 +43,19 @@ La ruta `/#mosi-red-genesys` presenta MOSI ASSIST 4.0.1 PUBLIC RED GENESIS. Dato
 La galería usa las imágenes aportadas por Pau: hoja Mini Pau P3 y concepto de terminal con título MOSI Assist 3.1. Se etiquetan como referencia visual; no se atribuyen como capturas actuales de v4.0.1. La ficha comunica que offline usa un catálogo simulado y que online no está validado en esa entrega, según sus notas oficiales.
 
 La intro web conserva cinco segundos y sesión de navegador. El nuevo componente MosiBoot usa lluvia de caracteres CSS decorativa, logo MOSI en SVG con llenado progresivo, detalles de circuito y porcentaje. No lee sensores ni simula diagnósticos. Incluye omitir, repetir desde terminal y movimiento reducido.
+
+## Globo y retoque de terminal
+
+MOSI incorpora un globo Canvas con 2208 puntos terrestres derivados de Natural Earth (world-atlas 2.x, land-110m), proyección ortográfica y giro limitado a 15 FPS. El punto del visitante comparte la proyección y desaparece en el hemisferio trasero. Controles de pausa y centrado; animación detenida cuando el documento está oculto o el canvas fuera de vista. Movimiento reducido inicia en pausa. El panel se adapta también a móvil.
+
+GET /api/location usa los encabezados x-vercel-ip-latitude, x-vercel-ip-longitude y x-vercel-ip-country del despliegue. Retorna coordenadas redondeadas a una decimal y país; nunca retorna IP, ciudad, dirección ni otros encabezados. Respuesta privada sin caché en navegador/CDN. No consulta proveedores externos, no persiste datos, no usa GPS y no solicita permisos de ubicación. Si faltan datos, no dibuja punto y dice ubicación no disponible. La posición es aproximada y puede representar una VPN/proxy o al proveedor de Internet.
+
+La lluvia ambiental tiene 22 columnas CSS decorativas y botón de pausa. Las fuentes MOSI Mono (JetBrains Mono) y MOSI Display (Space Grotesk) se sirven localmente, solo para la pestaña MOSI. Licencias conservadas en public/fonts. El retoque no cambia la paleta principal del portafolio ni activa un motor IA.
+
+Fuentes:
+- https://vercel.com/docs/headers/request-headers
+- https://github.com/topojson/world-atlas (Natural Earth; licencia ISC incluida)
+- https://fontsource.org/fonts/jetbrains-mono
+- https://fontsource.org/fonts/space-grotesk
+
+Pruebas: 15 aprobadas, incluyendo ausencia de ubicación, coordenadas cero y fuera de rango, redondeo, encabezados sin caché y proyección frontal/trasera. Build de producción aprobado. Preview visual pendiente antes de publicar.
