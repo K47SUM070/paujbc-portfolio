@@ -1,3 +1,14 @@
+export const gamesProject = {
+  id: 'proyecto-k47games',
+  mark: 'games',
+  name: 'k47sum070 Games',
+  category: 'Arcade web · Beta',
+  description: 'Un arcade personal con biblioteca, favoritos y una interfaz retrofuturista. Desarrollado con React y TypeScript, integra PPSSPP WebAssembly y una experiencia PWA. El proyecto sigue evolucionando.',
+  image: '/k47sum070-games.webp',
+  imageAlt: 'Logo oficial de k47sum070 Games',
+  links: [{ label: 'Explorar Games', href: 'https://k47games.pages.dev/' }],
+};
+
 export const site = {
   name: 'Juan Bautista Coria',
   alias: 'PauJBC',
@@ -25,7 +36,10 @@ export const site = {
     { number: '04', name: 'Creación audiovisual', detail: 'Producción y exploración creativa.' },
   ],
   projects: [
+    gamesProject,
     {
+      id: 'proyecto-monti',
+      mark: 'barber',
       name: 'Monti’s Barbershop',
       category: 'Diseño y desarrollo web',
       description: 'Una experiencia web para barbería con React y Vite, presentación del equipo y recorrido de reserva de turnos en demostración. Publicada en Vercel.',
@@ -34,6 +48,8 @@ export const site = {
       links: [{ label: 'Ver demo', href: 'https://barberia-monti.vercel.app/' }],
     },
     {
+      id: 'proyecto-valeria',
+      mark: 'lighthouse',
       name: 'Valeria del Faro · Suite Spa',
       category: 'Proyecto colaborativo',
       description: 'Un sitio para Valeria del Faro Suite & Spa, realizado junto con mi hermano y su socio.',
@@ -45,6 +61,8 @@ export const site = {
       ],
     },
     {
+      id: 'proyecto-huella',
+      mark: 'shirt',
       name: 'Dejá tu huella',
       category: 'Sitio web',
       description: 'Una propuesta visual para indumentaria urbana y sneakers, con una portada de alto contraste.',
